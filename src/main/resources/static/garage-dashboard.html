@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Garage Dashboard - Car Service and Maintenance Center</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body class="page-bg" data-page="garage-dashboard">
+    <header class="topbar">
+        <div class="topbar-inner">
+            <a class="brand-mark" href="/index.html">
+                <span class="brand-mark-badge">CS</span>
+                <span>Car Service and Maintenance Center</span>
+            </a>
+            <nav class="nav-links">
+                <a href="/index.html">Home</a>
+                <a class="active" href="/garage-dashboard.html">Garage Dashboard</a>
+            </nav>
+            <div class="nav-actions" id="navAuthArea"></div>
+        </div>
+    </header>
+
+    <main class="page-shell">
+        <section class="section">
+            <div class="card">
+                <div class="section-header">
+                    <div>
+                        <div class="pill">Garage dashboard</div>
+                        <h2 id="garageOwnerName">Garage Owner</h2>
+                        <p id="garageOwnerMeta" class="muted"></p>
+                    </div>
+                    <div class="pill">Bookings: <span id="garageBookingCount">0</span></div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section split-grid">
+            <div class="card">
+                <h2>Garage Summary</h2>
+                <div id="garageSummary" class="split-grid" style="margin-top: 16px;"></div>
+            </div>
+
+            <div class="card">
+                <h2>Manage Workers</h2>
+                <p class="muted">Add and maintain worker details for your garage team.</p>
+                <form id="workerForm" class="form-grid" style="margin-top: 16px;">
+                    <div class="field full">
+                        <div class="row" style="justify-content: space-between; align-items:center;">
+                            <label>Worker Details</label>
+                            <button class="btn-secondary" type="button" id="addGarageWorkerBtn">Add Worker</button>
+                        </div>
+                        <div id="garageWorkersList" class="worker-list"></div>
+                    </div>
+                    <div class="field full"><button class="btn" type="submit">Save Workers</button></div>
+                </form>
+                <div id="workerMessage" class="message"></div>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="card">
+                <div class="section-header">
+                    <div>
+                        <h2>Incoming Bookings</h2>
+                        <p class="muted">Customer details and service requests assigned to your garage.</p>
+                    </div>
+                </div>
+                <div style="overflow-x:auto;">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Booking</th>
+                                <th>Customer</th>
+                                <th>Phone</th>
+                                <th>Car</th>
+                                <th>Services</th>
+                                <th>Schedule</th>
+                            </tr>
+                        </thead>
+                        <tbody id="garageBookingsBody">
+                            <tr>
+                                <td colspan="6" class="muted">Loading bookings...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="/script.js"></script>
+</body>
+</html>

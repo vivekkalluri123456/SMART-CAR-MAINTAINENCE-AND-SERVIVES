@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Car Service Booking</title>
+
+<style>
+body {
+    font-family: Arial;
+    background: linear-gradient(to right, #141e30, #243b55);
+    color: white;
+    text-align: center;
+}
+
+.container {
+    background: rgba(255,255,255,0.1);
+    padding: 20px;
+    border-radius: 15px;
+    width: 420px;
+    margin: auto;
+}
+
+input, select, button {
+    width: 90%;
+    padding: 10px;
+    margin: 10px;
+    border-radius: 8px;
+    border: none;
+}
+
+button {
+    background: #00c6ff;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+img {
+    width: 60px;
+    margin: 10px;
+    cursor: pointer;
+}
+
+#carLogos {
+    display: none;
+}
+
+.cart-box {
+    background: rgba(0,0,0,0.5);
+    padding: 10px;
+    border-radius: 10px;
+    margin-top: 20px;
+}
+</style>
+
+</head>
+
+<body>
+
+<h1>🚗 Book Car Service</h1>
+
+<div class="container">
+
+<!-- Customer Details -->
+<input type="text" id="name" placeholder="Customer Name">
+<input type="text" id="phone" placeholder="Phone Number">
+<input type="email" id="email" placeholder="Gmail">
+
+<!-- Car Company -->
+<select id="carCompany" onclick="showCars()">
+<option>Select Car Company</option>
+</select>
+
+<div id="carLogos">
+<img src="https://img.icons8.com/color/96/hyundai.png" onclick="selectCar('Hyundai')">
+<img src="https://img.icons8.com/color/96/toyota.png" onclick="selectCar('Toyota')">
+<img src="https://img.icons8.com/color/96/honda.png" onclick="selectCar('Honda')">
+<img src="https://img.icons8.com/color/96/bmw.png" onclick="selectCar('BMW')">
+<img src="https://img.icons8.com/color/96/audi.png" onclick="selectCar('Audi')">
+</div>
+
+<!-- Car Model -->
+<select id="carModel">
+<option>Select Car Model</option>
+<option>i10</option>
+<option>Creta</option>
+<option>Innova</option>
+<option>Swift</option>
+<option>Fortuner</option>
+</select>
+
+<!-- Date -->
+<input type="date" id="serviceDate">
+
+<!-- Time Slot -->
+<select id="timeSlot">
+<option>Select Time Slot</option>
+<option>9 AM - 11 AM</option>
+<option>11 AM - 1 PM</option>
+<option>2 PM - 4 PM</option>
+<option>4 PM - 6 PM</option>
+</select>
+
+<!-- SERVICES (FIXED - CHECKBOXES) -->
+<h3>Select Services</h3>
+
+<label><input type="checkbox" value="500" onchange="updateCart()"> Oil Change (₹500)</label><br>
+<label><input type="checkbox" value="1000" onchange="updateCart()"> Full Service (₹1000)</label><br>
+<label><input type="checkbox" value="800" onchange="updateCart()"> Brake Check (₹800)</label><br>
+<label><input type="checkbox" value="600" onchange="updateCart()"> Car Wash (₹600)</label><br>
+<label><input type="checkbox" value="1200" onchange="updateCart()"> Engine Check (₹1200)</label><br>
+
+<!-- CART -->
+<div class="cart-box">
+<h3>🛒 Selected Services</h3>
+<div id="cartItems"></div>
+<h3>Total Price: ₹<span id="totalPrice">0</span></h3>
+</div>
+
+<!-- BUTTON -->
+<button onclick="bookService()">Book Service</button>
+
+</div>
+
+<script>
+
+// SHOW CAR LOGOS
+function showCars(){
+    document.getElementById("carLogos").style.display="block";
+}
+
+// SELECT CAR
+function selectCar(brand){
+    let dropdown = document.getElementById("carCompany");
+    dropdown.innerHTML = "<option>"+brand+"</option>";
+    document.getElementById("carLogos").style.display="none";
+}
+
+// AMAZON STYLE CART
+function updateCart(){
+
+    let checkboxes = document.querySelectorAll("input[type=checkbox]:checked");
+    let cart = document.getElementById("cartItems");
+    let total = 0;
+
+    cart.innerHTML = "";
+
+    checkboxes.forEach(cb => {
+
+        let text = cb.parentElement.innerText;
+        let price = parseInt(cb.value);
+
+        total += price;
+
+        cart.innerHTML += `
+        <div style="display:flex; justify-content:space-between;">
+            <span>${text}</span>
+            <span>₹${price}</span>
+        </div>
+        `;
+    });
+
+    document.getElementById("totalPrice").innerText = total;
+}
+
+// BOOK SERVICE
+function bookService(){
+
+    let total = document.getElementById("totalPrice").innerText;
+
+    if(total == 0){
+        alert("⚠️ Please select at least one service");
+        return;
+    }
+
+    let bookingId="BK"+Math.floor(Math.random()*100000);
+
+    let data={
+        bookingId:bookingId,
+        name:document.getElementById("name").value,
+        phone:document.getElementById("phone").value,
+        email:document.getElementById("email").value,
+        carCompany:document.getElementById("carCompany").value,
+        carModel:document.getElementById("carModel").value,
+        serviceDate:document.getElementById("serviceDate").value,
+        timeSlot:document.getElementById("timeSlot").value,
+        totalPrice:total
+    };
+
+    fetch("/api/bookings",{
+        method:"POST",
+        headers:{
+            "Content-Type":"application/json"
+        },
+        body:JSON.stringify(data)
+    })
+    .then(res=>res.json())
+    .then(()=>{
+        alert("✅ Booking Successful\nBooking ID: "+bookingId);
+    });
+
+}
+
+</script>
+
+</body>
+</html>

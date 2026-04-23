@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Customer Dashboard - Car Service and Maintenance Center</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body class="page-bg" data-page="dashboard">
+    <header class="topbar">
+        <div class="topbar-inner">
+            <a class="brand-mark" href="/index.html">
+                <span class="brand-mark-badge">CS</span>
+                <span>Car Service and Maintenance Center</span>
+            </a>
+            <nav class="nav-links">
+                <a href="/index.html">Home</a>
+                <a class="active" href="/dashboard.html">Customer Dashboard</a>
+                <a href="/history.html">History</a>
+            </nav>
+            <div class="nav-actions" id="navAuthArea"></div>
+        </div>
+    </header>
+
+    <main class="page-shell dashboard-shell">
+        <section class="dashboard-hero">
+            <div class="dashboard-hero-main">
+                <div class="pill">Customer dashboard</div>
+                <h1 id="customerName">Customer</h1>
+                <p id="customerMeta" class="muted"></p>
+                <p class="dashboard-hero-copy">Select your company logo, enter your car details, choose date and slot, add services to the cart, and finish by picking the right company garage.</p>
+                <div class="dashboard-hero-actions">
+                    <a class="btn-secondary" href="/history.html">Open Full History</a>
+                </div>
+            </div>
+            <div class="dashboard-hero-side">
+                <div class="hero-mini-card">
+                    <span class="muted">Step 1</span>
+                    <strong>Select Logo</strong>
+                </div>
+                <div class="hero-mini-card">
+                    <span class="muted">Step 2</span>
+                    <strong>Car + Time</strong>
+                </div>
+                <div class="hero-mini-card">
+                    <span class="muted">Step 3</span>
+                    <strong>Service Cart</strong>
+                </div>
+                <div class="hero-mini-card">
+                    <span class="muted">Step 4</span>
+                    <strong>Company Garage</strong>
+                </div>
+            </div>
+        </section>
+
+        <section class="section dashboard-grid dashboard-grid-custom">
+            <div>
+                <div class="card flow-card dashboard-step-card">
+                    <div class="section-header">
+                        <div>
+                            <h2>Step 1: Select Car Logo</h2>
+                            <p class="muted">Choose your company first.</p>
+                        </div>
+                        <div class="pill">Company: <span id="selectedBrandLabel">Not selected</span></div>
+                    </div>
+                    <div id="brandGrid" class="brand-grid"></div>
+                </div>
+
+                <div class="card flow-card dashboard-step-card">
+                    <h2>Step 2: Enter Car Name, Time And Date</h2>
+                    <form id="bookingForm" class="form-grid dashboard-form-grid" style="margin-top: 16px;">
+                        <div class="field full">
+                            <label for="carModel">Car Name / Model</label>
+                            <input id="carModel" type="text" required placeholder="Example: Creta, City, XUV700">
+                        </div>
+                        <div class="field">
+                            <label for="timeSlot">Time Slot</label>
+                            <select id="timeSlot" required>
+                                <option value="">Select time</option>
+                                <option>09:00 AM - 10:00 AM</option>
+                                <option>10:00 AM - 11:00 AM</option>
+                                <option>11:00 AM - 12:00 PM</option>
+                                <option>12:00 PM - 01:00 PM</option>
+                                <option>02:00 PM - 03:00 PM</option>
+                                <option>03:00 PM - 04:00 PM</option>
+                                <option>04:00 PM - 05:00 PM</option>
+                            </select>
+                        </div>
+                        <div class="field">
+                            <label for="bookingDate">Service Date</label>
+                            <input id="bookingDate" type="date" required>
+                        </div>
+                    </form>
+                </div>
+
+                <div class="card flow-card dashboard-step-card">
+                    <div class="section-header">
+                        <div>
+                            <h2>Step 3: Build Your Service Cart</h2>
+                            <p class="muted">Add one or more services and keep an eye on the total.</p>
+                        </div>
+                    </div>
+                    <div id="serviceGrid" class="service-grid"></div>
+                </div>
+
+                <div class="card dashboard-step-card">
+                    <div class="section-header">
+                        <div>
+                            <h2>Step 4: Select Company Garage</h2>
+                            <p class="muted">Choose from multiple garages available for your selected company.</p>
+                        </div>
+                        <div class="pill">Garage: <span id="selectedGarageLabel">Not selected</span></div>
+                    </div>
+                    <div id="garageGrid" class="garage-grid">
+                        <div class="empty">Select a company to view its garages.</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="dashboard-side-column">
+                <div class="card flow-card booking-summary-card">
+                    <div class="summary-top">
+                        <div>
+                            <span class="muted">Ready to book</span>
+                            <h2>Booking Summary</h2>
+                        </div>
+                        <div class="summary-badge">Live Cart</div>
+                    </div>
+                    <div class="summary-strip">
+                        <div class="summary-chip">
+                            <span class="muted">Company</span>
+                            <strong id="summaryBrand">Select logo</strong>
+                        </div>
+                        <div class="summary-chip">
+                            <span class="muted">Garage</span>
+                            <strong id="summaryGarage">Select garage</strong>
+                        </div>
+                    </div>
+                    <div class="field full" style="margin-top: 16px;">
+                        <label>Selected Services</label>
+                        <div id="selectedServicesList">
+                            <div class="empty">No services selected yet.</div>
+                        </div>
+                    </div>
+                    <div class="field full" style="margin-top: 16px;">
+                        <div class="total-box">
+                            <div class="muted">Total Price</div>
+                            <strong id="totalPrice">Rs 0</strong>
+                        </div>
+                    </div>
+                    <div class="field full" style="margin-top: 16px;">
+                        <button class="btn booking-main-btn" type="submit" form="bookingForm">Confirm Booking</button>
+                    </div>
+                    <div id="bookingMessage" class="message"></div>
+                </div>
+
+                <div class="card recent-bookings-card">
+                    <div class="section-header">
+                        <div>
+                            <h2>Recent Bookings</h2>
+                            <p class="muted">Your latest service bookings.</p>
+                        </div>
+                    </div>
+                    <div id="historyPreview" class="history-grid"></div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="/script.js"></script>
+</body>
+</html>

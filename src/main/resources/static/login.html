@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Car Service and Maintenance Center</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body class="page-bg" data-page="login">
+    <header class="topbar">
+        <div class="topbar-inner">
+            <a class="brand-mark" href="/index.html">
+                <span class="brand-mark-badge">CS</span>
+                <span>Car Service and Maintenance Center</span>
+            </a>
+            <nav class="nav-links">
+                <a href="/index.html">Home</a>
+                <a href="/register.html">Signup</a>
+            </nav>
+            <div class="nav-actions" id="navAuthArea"></div>
+        </div>
+    </header>
+
+    <main class="auth-shell">
+        <section class="auth-card">
+            <div class="pill">Welcome back</div>
+            <h1>Login To Continue</h1>
+            <p class="muted">Use the same account to open the customer dashboard or garage dashboard.</p>
+
+            <form id="loginForm" class="form-grid">
+                <div class="field full">
+                    <label for="loginEmail">Email</label>
+                    <input id="loginEmail" type="email" required placeholder="you@example.com">
+                </div>
+                <div class="field full">
+                    <label for="loginPassword">Password</label>
+                    <input id="loginPassword" type="password" required placeholder="Enter password">
+                </div>
+                <div class="field full">
+                    <button class="btn" type="submit">Login</button>
+                </div>
+            </form>
+
+            <div id="loginMessage" class="message"></div>
+            <p class="muted">Need a new account? <a href="/register.html">Signup here</a>.</p>
+        </section>
+    </main>
+
+    <script src="/script.js"></script>
+</body>
+</html>

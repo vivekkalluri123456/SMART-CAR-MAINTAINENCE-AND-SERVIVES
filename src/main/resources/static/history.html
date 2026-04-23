@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Booking History - Car Service and Maintenance Center</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body class="page-bg" data-page="history">
+    <header class="topbar">
+        <div class="topbar-inner">
+            <a class="brand-mark" href="/index.html">
+                <span class="brand-mark-badge">CS</span>
+                <span>Car Service and Maintenance Center</span>
+            </a>
+            <nav class="nav-links">
+                <a href="/index.html">Home</a>
+                <a href="/dashboard.html">Customer Dashboard</a>
+                <a class="active" href="/history.html">History</a>
+            </nav>
+            <div class="nav-actions" id="navAuthArea"></div>
+        </div>
+    </header>
+
+    <main class="page-shell">
+        <section class="section">
+            <div class="card">
+                <div class="section-header">
+                    <div>
+                        <div class="pill">Booking history</div>
+                        <h2 id="historyUserName">Customer</h2>
+                        <p class="muted">All your service bookings in one place.</p>
+                    </div>
+                </div>
+                <div id="historyGrid" class="history-grid"></div>
+            </div>
+        </section>
+    </main>
+
+    <script src="/script.js"></script>
+</body>
+</html>
